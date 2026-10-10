@@ -1,4 +1,6 @@
-﻿using Xunit;
+﻿// using Itmo.ObjectOrientedProgramming.Lab1.Models.Minerals;
+// using Itmo.ObjectOrientedProgramming.Lab1.Models.PriceList;
+using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 
@@ -8,20 +10,16 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 // прайс-лист – Tritanium 4, Pyerite 10, Mexallon 70, Isogen 150.
 public class ContractScenarioTests
 {
-    /*
-    private readonly PriceList _defaultPriceList;
+    // private readonly MineralPriceList _mineralPriceList;
 
-    public ContractScenarioTests()
-    {
-        // например:
-        _priceList = new PriceList()
-            .AddMineral(new Tritanium(), 4.0m)
-            .AddMineral(new Pyerite(),  10.0m)
-            .AddMineral(new Mexallon(), 70.0m)
-            .AddMineral(new Isogen(),  150.0m);
-    }
-    */
-
+    // public ContractScenarioTests()
+    // {
+    //     _mineralPriceList = new MineralPriceList()
+    //         .Add(new Tritanium(), 4.0m)
+    //         .Add(new Pyerite(), 5.0m)
+    //         .Add(new Mexallon(), 12.0m)
+    //         .Add(new Isogen(), 13.0m);
+    // }
     [Fact(DisplayName = "Сценарий 1. Контракт на срок")]
     public void TimeContract_WithSingleVenture_IsCompleted()
     {

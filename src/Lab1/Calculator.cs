@@ -1,23 +1,53 @@
-﻿namespace Itmo.ObjectOrientedProgramming.Lab1;
+﻿using Itmo.ObjectOrientedProgramming.Lab1.Models;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Contracts;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Fleets;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Minerals;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Ships;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.States;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Stations;
+
+namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 /// <summary>
-/// Например, класс реализующий процесс расчётов.
+/// Класс реализующий процесс расчётов.
 /// </summary>
 public class Calculator
 {
-    // private readonly ISomeDependency _firstDependency;
-
-    /*
-    // Конструктор, реализующий принципы композиции
-    public Сalculator(ISomeDependency firstDependency)
+    public ContractResult Calculate(IContract contract, IStation station)
     {
-        _firstDependency = firstDependency;
+
+        ContractValidationResult validationResult = contract.Validate();
+
+        if (validationResult is ContractValidationResult.ResultFailure failure)
+        {
+            return new ContractResult.Rejected(failure.Message);
+        }
+
+        var state = new SimulationState(new FleetState(contract.Fleet.Ships, contract.Fleet), new StationState(station));
+
+        while (contract.CanStartNewFlight(state))
+        {
+            ExecuteFlight(contract, state);
+            state.CurrentTime += contract.FlightDuration * 2;
+        }
+
     }
 
-    public CalculationResult Calculate(Contract contract)
+    private void ExecuteFlight(IContract contract, SimulationState state)
     {
-        // Some calculations...
-        return CalculationResult.Failure("Например, нарушены условия создания контракта");
+        int cycleNumber = 1;
+        while (contract.CanStartNewCycle(state))
+        {
+            decimal mined = state.FleetState.PerformMiningCycle(cycleNumber);
+            if (mined == 0)
+            {
+                break;
+            }
+
+            cycleNumber++;
+            state.CurrentTime++;
+        }
+
+        // обработать руду
     }
-    */
 }

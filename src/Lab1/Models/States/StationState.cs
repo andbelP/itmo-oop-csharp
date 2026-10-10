@@ -1,0 +1,44 @@
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Minerals;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Ores;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Stations;
+
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.States;
+
+public class StationState
+{
+    public IStation Station { get; init; }
+
+    public int RemainingUnits { get; private set; }
+
+    private Dictionary<Mineral, int> _minerals = new();
+
+    public IReadOnlyList<MineralStack> MinedMinerals =>
+        _minerals.Select(p => new MineralStack(p.Key, p.Value)).ToList();
+
+    public StationState(IStation station)
+    {
+        Station = station;
+    }
+
+    public void ProcessOre(Ore ore, decimal volume)
+    {
+        int units = (int)(volume / ore.UnitVolume);
+        RemainingUnits += units;
+
+        int portions = RemainingUnits / 100;
+        RemainingUnits %= 100;
+
+        foreach (MineralStack mineralStack in ore.Outputs)
+        {
+            int quantityToAdd = mineralStack.Quantity * portions;
+            if (_minerals.ContainsKey(mineralStack.Mineral))
+            {
+                _minerals[mineralStack.Mineral] += quantityToAdd;
+            }
+            else
+            {
+                _minerals[mineralStack.Mineral] = quantityToAdd;
+            }
+        }
+    }
+}
