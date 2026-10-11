@@ -10,11 +10,16 @@ public class SimulationState : IReadOnlySimulationMetrics
 
     public decimal CurrentTime { get; set; } = 0;
 
-    public decimal TotalExtractedVolume { get; } = 0;
+    public decimal TotalExtractedOreVolume { get; private set; } = 0;
 
     public SimulationState(FleetState fleetState, StationState stationState)
     {
         FleetState = fleetState;
         StationState = stationState;
+    }
+
+    public void AddOre(decimal volume)
+    {
+        TotalExtractedOreVolume += volume;
     }
 }

@@ -17,19 +17,19 @@ public abstract record Ship
             throw new ArgumentException("Ship name cannot be null", nameof(name));
         }
 
-        if (holdVolume < 0)
+        if (holdVolume <= 0)
         {
-            throw new ArgumentException("Ship hold volume cannot be negative", nameof(holdVolume));
+            throw new ArgumentException("Ship hold volume cannot be <= 0", nameof(holdVolume));
         }
 
-        if (speed < 0)
+        if (speed <= 0)
         {
-            throw new ArgumentException("Ship speed cannot be negative", nameof(speed));
+            throw new ArgumentException("Ship speed cannot be <= 0", nameof(speed));
         }
 
-        if (bookingCost < 0)
+        if (bookingCost <= 0)
         {
-            throw new ArgumentException("Ship booking cost cannot be negative", nameof(bookingCost));
+            throw new ArgumentException("Ship booking cost cannot be <= 0", nameof(bookingCost));
         }
 
         Name = name;

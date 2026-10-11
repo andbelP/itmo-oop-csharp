@@ -10,16 +10,21 @@ public record VolumeContract : Contract
 
     public override bool CanStartNewFlight(IReadOnlySimulationMetrics metrics)
     {
-        return metrics.TotalExtractedVolume < _volume;
+        return metrics.TotalExtractedOreVolume < _volume;
     }
 
     public override bool CanStartNewCycle(IReadOnlySimulationMetrics metrics)
     {
-        return metrics.TotalExtractedVolume < _volume;
+        return metrics.TotalExtractedOreVolume < _volume;
     }
 
     public VolumeContract(AsteroidBelt belt, Fleet fleet, MineralPriceList priceList, decimal volume) : base(belt, fleet, priceList)
     {
+        if (volume <= 0)
+        {
+            throw new ArgumentException("Contract volume must be positive", nameof(volume));
+        }
+
         _volume = volume;
     }
 }

@@ -39,7 +39,7 @@ public abstract record Contract : IContract
 
         FleetState fleetState = new(Fleet);
 
-        if (fleetState.PerformMiningCycle(1) == 0m)
+        if (fleetState.PerformMiningCycle(0) == 0m)
         {
             return new ContractValidationResult.ResultFailure("Fleet can't mine ore in first cycle");
         }

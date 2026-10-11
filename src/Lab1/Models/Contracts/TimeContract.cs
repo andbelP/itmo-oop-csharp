@@ -10,16 +10,21 @@ public record TimeContract : Contract
 
     public override bool CanStartNewFlight(IReadOnlySimulationMetrics metrics)
     {
-        return metrics.CurrentTime + metrics.FlightDuration + 1 + metrics.FlightDuration < _contractDuration;
+        return metrics.CurrentTime + FlightDuration + 1 + FlightDuration < _contractDuration;
     }
 
     public override bool CanStartNewCycle(IReadOnlySimulationMetrics metrics)
     {
-        return metrics.CurrentTime + metrics.FlightDuration + 1 <= _contractDuration;
+        return metrics.CurrentTime + FlightDuration + 1 <= _contractDuration;
     }
 
     public TimeContract(AsteroidBelt belt, Fleet fleet, MineralPriceList priceList, int contractDuration) : base(belt, fleet, priceList)
     {
+        if (contractDuration <= 0)
+        {
+            throw new ArgumentException("Contract duration must be positive", nameof(contractDuration));
+        }
+
         _contractDuration = contractDuration;
     }
 

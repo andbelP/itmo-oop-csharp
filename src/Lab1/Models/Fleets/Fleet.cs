@@ -18,6 +18,11 @@ public record Fleet
             throw new ArgumentException("Ships in fleet can't be null", nameof(ships));
         }
 
+        if (holdingStrategy is null)
+        {
+            throw new ArgumentException("Strategy in fleet can't be null", nameof(holdingStrategy));
+        }
+
         if (ships.Count == 0)
         {
             throw new ArgumentException("Ships in fleet can't be empty", nameof(ships));

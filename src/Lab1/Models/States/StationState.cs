@@ -10,7 +10,7 @@ public class StationState
 
     public int RemainingUnits { get; private set; }
 
-    private Dictionary<Mineral, int> _minerals = new();
+    private readonly Dictionary<Mineral, int> _minerals = new();
 
     public IReadOnlyList<MineralStack> MinedMinerals =>
         _minerals.Select(p => new MineralStack(p.Key, p.Value)).ToList();

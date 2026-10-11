@@ -1,8 +1,5 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab1.Models;
-using Itmo.ObjectOrientedProgramming.Lab1.Models.Contracts;
-using Itmo.ObjectOrientedProgramming.Lab1.Models.Fleets;
+﻿using Itmo.ObjectOrientedProgramming.Lab1.Models.Contracts;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.Minerals;
-using Itmo.ObjectOrientedProgramming.Lab1.Models.Ships;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.States;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.Stations;
 
@@ -15,7 +12,6 @@ public class Calculator
 {
     public ContractResult Calculate(IContract contract, IStation station)
     {
-
         ContractValidationResult validationResult = contract.Validate();
 
         if (validationResult is ContractValidationResult.ResultFailure failure)
@@ -23,19 +19,48 @@ public class Calculator
             return new ContractResult.Rejected(failure.Message);
         }
 
-        var state = new SimulationState(new FleetState(contract.Fleet.Ships, contract.Fleet), new StationState(station));
+        var state = new SimulationState(new FleetState(contract.Fleet), new StationState(station));
+        int flightCount = 0;
 
         while (contract.CanStartNewFlight(state))
         {
-            ExecuteFlight(contract, state);
-            state.CurrentTime += contract.FlightDuration * 2;
+            state.CurrentTime += contract.FlightDuration;
+            decimal minedInFlight = ExecuteFlight(contract, state);
+            state.CurrentTime += contract.FlightDuration;
+
+            state.StationState.ProcessOre(contract.Belt.Ore, minedInFlight);
+            state.FleetState.ClearHold();
+            flightCount++;
         }
 
+        decimal revenue = 0m;
+        foreach (MineralStack mineralStack in state.StationState.MinedMinerals)
+        {
+            decimal price = contract.PriceList.GetPrices()[mineralStack.Mineral];
+            revenue += price * mineralStack.Quantity;
+        }
+
+        decimal totalFleetBookingPerHour = contract.Fleet.Ships.Select(p => p.BookingCost).Sum();
+        decimal totalRentPrice = totalFleetBookingPerHour * state.CurrentTime;
+        decimal fee = station.Fee * revenue;
+        decimal profit = revenue - totalRentPrice - fee;
+
+        return new ContractResult.Completed(
+            flightCount,
+            state.CurrentTime,
+            state.TotalExtractedOreVolume,
+            state.StationState.MinedMinerals,
+            state.StationState.RemainingUnits,
+            revenue,
+            totalRentPrice,
+            fee,
+            profit);
     }
 
-    private void ExecuteFlight(IContract contract, SimulationState state)
+    private decimal ExecuteFlight(IContract contract, SimulationState state)
     {
-        int cycleNumber = 1;
+        int cycleNumber = 0;
+        decimal minedInFlight = 0;
         while (contract.CanStartNewCycle(state))
         {
             decimal mined = state.FleetState.PerformMiningCycle(cycleNumber);
@@ -44,10 +69,13 @@ public class Calculator
                 break;
             }
 
+            state.AddOre(mined);
+            minedInFlight += mined;
+
             cycleNumber++;
             state.CurrentTime++;
         }
 
-        // обработать руду
+        return minedInFlight;
     }
 }

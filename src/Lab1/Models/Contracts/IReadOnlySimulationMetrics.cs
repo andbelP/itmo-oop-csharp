@@ -4,7 +4,5 @@ public interface IReadOnlySimulationMetrics
 {
     decimal CurrentTime { get; }
 
-    decimal FlightDuration { get; }
-
-    decimal TotalExtractedVolume { get; }
+    decimal TotalExtractedOreVolume { get; }
 }
