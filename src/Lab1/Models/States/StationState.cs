@@ -6,6 +6,8 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Models.States;
 
 public class StationState
 {
+    private const int OrePortionSize = 100;
+
     public IStation Station { get; init; }
 
     public int RemainingUnits { get; private set; }
@@ -25,8 +27,8 @@ public class StationState
         int units = (int)(volume / ore.UnitVolume);
         RemainingUnits += units;
 
-        int portions = RemainingUnits / 100;
-        RemainingUnits %= 100;
+        int portions = RemainingUnits / OrePortionSize;
+        RemainingUnits %= OrePortionSize;
 
         foreach (MineralStack mineralStack in ore.Outputs)
         {

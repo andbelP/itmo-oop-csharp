@@ -1,6 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.AsteroidBelts;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.Fleets;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.PriceList;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Contracts;
 
@@ -14,9 +15,9 @@ public interface IContract
 
     decimal FlightDuration => Belt.DistanceToStation / Fleet.FleetSpeed;
 
-    bool CanStartNewFlight(IReadOnlySimulationMetrics metrics);
+    bool CanStartNewFlight(SimulationProgress metrics);
 
-    bool CanStartNewCycle(IReadOnlySimulationMetrics metrics);
+    bool CanStartNewCycle(SimulationProgress metrics);
 
     ContractValidationResult Validate();
 }

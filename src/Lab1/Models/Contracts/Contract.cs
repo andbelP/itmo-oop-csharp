@@ -16,9 +16,9 @@ public abstract record Contract : IContract
 
     public decimal FlightDuration => Belt.DistanceToStation / Fleet.FleetSpeed;
 
-    public abstract bool CanStartNewFlight(IReadOnlySimulationMetrics metrics);
+    public abstract bool CanStartNewFlight(SimulationProgress metrics);
 
-    public abstract bool CanStartNewCycle(IReadOnlySimulationMetrics metrics);
+    public abstract bool CanStartNewCycle(SimulationProgress metrics);
 
     protected Contract(AsteroidBelt belt, Fleet fleet, MineralPriceList priceList)
     {
@@ -31,7 +31,7 @@ public abstract record Contract : IContract
     {
         foreach (MineralStack ore in Belt.Ore.Outputs)
         {
-            if (!PriceList.GetPrices().ContainsKey(ore.Mineral))
+            if (!PriceList.ContainsPrice(ore.Mineral))
             {
                 return new ContractValidationResult.ResultFailure("Price list doesn't contain mineral " + ore.Mineral);
             }

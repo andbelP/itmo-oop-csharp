@@ -38,5 +38,5 @@ public abstract record Ship
         BookingCost = bookingCost;
     }
 
-    public abstract decimal? GetExtractionPerCycle(int cycleNumber);
+    public abstract decimal GetExtractionPerCycle(int cycleNumber);
 }

@@ -23,16 +23,16 @@ public class FleetState
         for (int i = 0; i < ShipStates.Count; i++)
         {
             ShipState current = ShipStates[i];
-            decimal? currentMined = current.Ship.GetExtractionPerCycle(cycleNumber);
-            if (currentMined is null)
+            decimal currentMined = current.Ship.GetExtractionPerCycle(cycleNumber);
+            if (currentMined <= 0)
             {
                 continue;
             }
 
-            bool isPlaced = Fleet.HoldingStrategy.PlaceOreToShip(currentMined.Value, i, ShipStates);
+            bool isPlaced = Fleet.HoldingStrategy.PlaceOreToShip(currentMined, i, ShipStates);
             if (isPlaced)
             {
-                totalMined += currentMined.Value;
+                totalMined += currentMined;
             }
         }
 

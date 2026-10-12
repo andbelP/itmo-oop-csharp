@@ -1,13 +1,9 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab1.Models.Contracts;
-using Itmo.ObjectOrientedProgramming.Lab1.Models.Minerals;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.States;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.Stations;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1;
 
-/// <summary>
-/// Класс реализующий процесс расчётов.
-/// </summary>
 public class Calculator
 {
     public ContractResult Calculate(IContract contract, IStation station)
@@ -22,23 +18,18 @@ public class Calculator
         var state = new SimulationState(new FleetState(contract.Fleet), new StationState(station));
         int flightCount = 0;
 
-        while (contract.CanStartNewFlight(state))
+        while (contract.CanStartNewFlight(state.Progress))
         {
-            state.CurrentTime += contract.FlightDuration;
+            state.AdvanceTime(contract.FlightDuration);
             decimal minedInFlight = ExecuteFlight(contract, state);
-            state.CurrentTime += contract.FlightDuration;
+            state.AdvanceTime(contract.FlightDuration);
 
             state.StationState.ProcessOre(contract.Belt.Ore, minedInFlight);
             state.FleetState.ClearHold();
             flightCount++;
         }
 
-        decimal revenue = 0m;
-        foreach (MineralStack mineralStack in state.StationState.MinedMinerals)
-        {
-            decimal price = contract.PriceList.GetPrices()[mineralStack.Mineral];
-            revenue += price * mineralStack.Quantity;
-        }
+        decimal revenue = contract.PriceList.CalculateRevenue(state.StationState.MinedMinerals);
 
         decimal totalFleetBookingPerHour = contract.Fleet.Ships.Select(p => p.BookingCost).Sum();
         decimal totalRentPrice = totalFleetBookingPerHour * state.CurrentTime;
@@ -61,7 +52,7 @@ public class Calculator
     {
         int cycleNumber = 0;
         decimal minedInFlight = 0;
-        while (contract.CanStartNewCycle(state))
+        while (contract.CanStartNewCycle(state.Progress))
         {
             decimal mined = state.FleetState.PerformMiningCycle(cycleNumber);
             if (mined == 0)
@@ -73,7 +64,7 @@ public class Calculator
             minedInFlight += mined;
 
             cycleNumber++;
-            state.CurrentTime++;
+            state.AdvanceTime(1m);
         }
 
         return minedInFlight;

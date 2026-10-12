@@ -19,7 +19,16 @@ public class ShipState
 
     public void AddOre(decimal amount)
     {
-        // Add validation
+        if (amount <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount to add must be positive.");
+        }
+
+        if (amount > FreeSpace)
+        {
+            throw new InvalidOperationException("Cannot add ore exceeding free space.");
+        }
+
         OccupiedSpace += amount;
     }
 
