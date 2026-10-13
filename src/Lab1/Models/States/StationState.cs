@@ -8,7 +8,7 @@ public class StationState
 {
     private const int OrePortionSize = 100;
 
-    public IStation Station { get; init; }
+    public Station Station { get; init; }
 
     public int RemainingUnits { get; private set; }
 
@@ -17,7 +17,7 @@ public class StationState
     public IReadOnlyList<MineralStack> MinedMinerals =>
         _minerals.Where(p => p.Value > 0).Select(p => new MineralStack(p.Key, p.Value)).ToList();
 
-    public StationState(IStation station)
+    public StationState(Station station)
     {
         Station = station;
     }

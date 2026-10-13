@@ -6,7 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public class Calculator
 {
-    public ContractResult Calculate(Contract contract, IStation station)
+    public ContractResult Calculate(Contract contract, Station station)
     {
         ContractValidationResult validationResult = contract.Validate();
 

@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Stations;
 
-public record Station : IStation
+public record Station
 {
     public decimal Fee { get; }
 
