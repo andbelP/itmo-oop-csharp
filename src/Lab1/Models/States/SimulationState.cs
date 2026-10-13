@@ -18,7 +18,7 @@ public class SimulationState
         StationState = stationState;
     }
 
-    public void AdvanceTime(decimal duration)
+    public void IncreaseTime(decimal duration)
     {
         if (duration < 0)
         {

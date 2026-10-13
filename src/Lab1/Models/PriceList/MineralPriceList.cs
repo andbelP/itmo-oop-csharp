@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Models.PriceList;
 
 public class MineralPriceList
 {
-    private Dictionary<Mineral, decimal> Prices { get; } = new();
+    private readonly Dictionary<Mineral, decimal> _prices = new();
 
     public MineralPriceList Add(Mineral mineral, decimal price)
     {
@@ -18,7 +18,7 @@ public class MineralPriceList
             throw new ArgumentException("Price must be positive.");
         }
 
-        Prices[mineral] = price;
+        _prices[mineral] = price;
         return this;
     }
 
@@ -29,18 +29,18 @@ public class MineralPriceList
             throw new ArgumentException("Mineral cannot be null.");
         }
 
-        Prices.Remove(mineral);
+        _prices.Remove(mineral);
         return this;
     }
 
     public bool ContainsPrice(Mineral mineral)
     {
-        return Prices.ContainsKey(mineral);
+        return _prices.ContainsKey(mineral);
     }
 
     public decimal GetPrice(Mineral mineral)
     {
-        if (!Prices.TryGetValue(mineral, out decimal price))
+        if (!_prices.TryGetValue(mineral, out decimal price))
         {
             throw new ArgumentException($"Price for mineral {mineral.Name} is not specified.");
         }

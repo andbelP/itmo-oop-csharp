@@ -6,30 +6,30 @@ public class FleetState
 {
     public Fleet Fleet { get; }
 
-    public decimal CurrentOccupiedSpace => ShipStates.Sum(p => p.OccupiedSpace);
+    public decimal CurrentOccupiedSpace => _shipStates.Sum(p => p.OccupiedSpace);
 
-    private List<ShipState> ShipStates { get; }
+    private readonly List<ShipState> _shipStates;
 
     public FleetState(Fleet fleet)
     {
         Fleet = fleet;
-        ShipStates = fleet.Ships.Select(p => new ShipState(p)).ToList();
+        _shipStates = fleet.Ships.Select(p => new ShipState(p)).ToList();
     }
 
     public decimal PerformMiningCycle(int cycleNumber)
     {
         decimal totalMined = 0;
 
-        for (int i = 0; i < ShipStates.Count; i++)
+        for (int i = 0; i < _shipStates.Count; i++)
         {
-            ShipState current = ShipStates[i];
+            ShipState current = _shipStates[i];
             decimal currentMined = current.Ship.GetExtractionPerCycle(cycleNumber);
             if (currentMined <= 0)
             {
                 continue;
             }
 
-            bool isPlaced = Fleet.HoldingStrategy.PlaceOreToShip(currentMined, i, ShipStates);
+            bool isPlaced = Fleet.HoldingStrategy.PlaceOreToShip(currentMined, i, _shipStates);
             if (isPlaced)
             {
                 totalMined += currentMined;
@@ -41,7 +41,7 @@ public class FleetState
 
     public void ClearHold()
     {
-        foreach (ShipState shipState in ShipStates)
+        foreach (ShipState shipState in _shipStates)
         {
             shipState.ClearHold();
         }

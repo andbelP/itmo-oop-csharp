@@ -6,7 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public class Calculator
 {
-    public ContractResult Calculate(IContract contract, IStation station)
+    public ContractResult Calculate(Contract contract, IStation station)
     {
         ContractValidationResult validationResult = contract.Validate();
 
@@ -20,9 +20,9 @@ public class Calculator
 
         while (contract.CanStartNewFlight(state.Progress))
         {
-            state.AdvanceTime(contract.FlightDuration);
+            state.IncreaseTime(contract.FlightDuration);
             decimal minedInFlight = ExecuteFlight(contract, state);
-            state.AdvanceTime(contract.FlightDuration);
+            state.IncreaseTime(contract.FlightDuration);
 
             state.StationState.ProcessOre(contract.Belt.Ore, minedInFlight);
             state.FleetState.ClearHold();
@@ -31,8 +31,7 @@ public class Calculator
 
         decimal revenue = contract.PriceList.CalculateRevenue(state.StationState.MinedMinerals);
 
-        decimal totalFleetBookingPerHour = contract.Fleet.Ships.Select(p => p.BookingCost).Sum();
-        decimal totalRentPrice = totalFleetBookingPerHour * state.CurrentTime;
+        decimal totalRentPrice = contract.Fleet.HourlyBookingCost * state.CurrentTime;
         decimal fee = station.Fee * revenue;
         decimal profit = revenue - totalRentPrice - fee;
 
@@ -48,7 +47,7 @@ public class Calculator
             profit);
     }
 
-    private decimal ExecuteFlight(IContract contract, SimulationState state)
+    private decimal ExecuteFlight(Contract contract, SimulationState state)
     {
         int cycleNumber = 0;
         decimal minedInFlight = 0;
@@ -64,7 +63,7 @@ public class Calculator
             minedInFlight += mined;
 
             cycleNumber++;
-            state.AdvanceTime(1m);
+            state.IncreaseTime(1m);
         }
 
         return minedInFlight;

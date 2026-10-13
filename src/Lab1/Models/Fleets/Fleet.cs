@@ -11,6 +11,8 @@ public record Fleet
 
     public decimal FleetSpeed => Ships.Min(o => o.Speed);
 
+    public decimal HourlyBookingCost => Ships.Sum(ship => ship.BookingCost);
+
     public Fleet(IReadOnlyCollection<Ship> ships, IHoldingStrategy holdingStrategy)
     {
         if (ships is null)

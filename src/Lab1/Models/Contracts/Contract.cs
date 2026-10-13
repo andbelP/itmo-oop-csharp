@@ -6,7 +6,7 @@ using Itmo.ObjectOrientedProgramming.Lab1.Models.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Contracts;
 
-public abstract record Contract : IContract
+public abstract record Contract
 {
     public AsteroidBelt Belt { get; }
 
