@@ -33,7 +33,6 @@ public class ContractScenarioTests
     {
         var calculator = new Calculator();
 
-        // Arrange: контракт на 6 ч
         Fleet fleet = new(new List<Ship> { new Venture() }, new SharedHoldStrategy());
         AsteroidBelt belt = new("Пояс А", 4m, new Veldspar());
 
@@ -80,9 +79,6 @@ public class ContractScenarioTests
 
         MineralStack tritaniumStack = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Tritanium);
         Assert.Equal(20000, tritaniumStack.Quantity);
-
-        // Assert: выполнен; 3 рейса (400, 400, 200 м³), время работы 16 ч;
-        // Tritanium – 20 000; выручка 80 000, аренда 16 000, прибыль 64 000
     }
 
     [Fact(DisplayName = "Сценарий 4. Отклонение по сроку")]
@@ -94,10 +90,8 @@ public class ContractScenarioTests
         var contract = new TimeContract(belt, fleet, _mineralPriceList, 2);
         var station = new Station(0m);
 
-        // Act
         ContractResult result = calculator.Calculate(contract, station);
 
-        // Assert: отклонён – срока не хватает на один рейс
         ContractResult.Rejected rejected = Assert.IsType<ContractResult.Rejected>(result);
         Assert.False(string.IsNullOrWhiteSpace(rejected.Reason));
     }
@@ -122,4 +116,156 @@ public class ContractScenarioTests
         ContractResult.Rejected rejected = Assert.IsType<ContractResult.Rejected>(result);
         Assert.False(string.IsNullOrWhiteSpace(rejected.Reason));
     }
+
+    [Fact(DisplayName = "Сценарий 6: во флоте только перевозчики")]
+    public void Contract_WithCarrierOnlyFleet_IsRejected()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Epithal() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пояс A", 4m, new Veldspar());
+        var contract = new TimeContract(belt, fleet, _mineralPriceList, 10m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Rejected rejected = Assert.IsType<ContractResult.Rejected>(result);
+        Assert.False(string.IsNullOrWhiteSpace(rejected.Reason));
+    }
+
+    [Fact(DisplayName = "Сценарий 7: Общий трюм, Venture добывает в трюм Epithal")]
+    public void SharedHoldStrategy_VentureFillsEpithalHold()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Venture(), new Epithal() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пояс Б", 2m, new Veldspar());
+        var contract = new TimeContract(belt, fleet, _mineralPriceList, 9m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(1, completed.FlightCount);
+        Assert.Equal(9m, completed.SpentTime);
+        Assert.Equal(700m, completed.ExtractedVolume);
+        MineralStack tritanium = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Tritanium);
+        Assert.Equal(14000, tritanium.Quantity);
+        Assert.Equal(0, completed.RemainingOreUnits);
+    }
+
+    [Fact(DisplayName = "Сценарий 8: раздельный трюм")]
+    public void SeparatedHoldStrategy_MiningStopsWhenOwnHoldIsFull()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Venture(), new Epithal() }, new SeparatedHoldStrategy());
+        AsteroidBelt belt = new("Пояс Б", 2m, new Veldspar());
+        var contract = new TimeContract(belt, fleet, _mineralPriceList, 8m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(1, completed.FlightCount);
+        Assert.Equal(6m, completed.SpentTime);
+        Assert.Equal(400m, completed.ExtractedVolume);
+        MineralStack tritanium = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Tritanium);
+        Assert.Equal(8000, tritanium.Quantity);
+    }
+
+    [Fact(DisplayName = "Сценарий 9: Проверка Prospect(75 в первом, 150 в последующих)")]
+    public void Prospect_Mines75InFirstCycleAnd150InSubsequentCycles()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Prospect() }, new SeparatedHoldStrategy());
+        AsteroidBelt belt = new("Пояс С", 5m, new Veldspar());
+        var contract = new TimeContract(belt, fleet, _mineralPriceList, 4m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(4m, completed.SpentTime);
+        Assert.Equal(225m, completed.ExtractedVolume);
+    }
+
+    [Fact(DisplayName = "Сценарий 10: Pyroxeres с дробной частью и остатком на станции")]
+    public void OreProcessing_PyroxeresWithFractionalUnitsAndRemainingStoreUnits()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Venture() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пироксерес Пояс", 4m, new Pyroxeres());
+        var contract = new VolumeContract(belt, fleet, _mineralPriceList, 100m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(100m, completed.ExtractedVolume);
+        Assert.Equal(33, completed.RemainingOreUnits);
+
+        MineralStack pyerite = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Pyerite);
+        Assert.Equal(135, pyerite.Quantity);
+
+        MineralStack mexallon = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Mexallon);
+        Assert.Equal(45, mexallon.Quantity);
+    }
+
+    [Fact(DisplayName = "Сценарий 11: остаток с первого рейса накапливается во второ1")]
+    public void OreProcessing_AccumulatesRemainingUnitsAcrossFlights()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Venture() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пироксерес Пояс", 4m, new Pyroxeres());
+        var contract = new VolumeContract(belt, fleet, _mineralPriceList, 500m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(2, completed.FlightCount);
+        Assert.Equal(500m, completed.ExtractedVolume);
+        Assert.Equal(66, completed.RemainingOreUnits);
+
+        MineralStack pyerite = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Pyerite);
+        Assert.Equal(720, pyerite.Quantity);
+
+        MineralStack mexallon = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Mexallon);
+        Assert.Equal(240, mexallon.Quantity);
+    }
+
+    [Fact(DisplayName = "Сценарий 12: станция с налогом")]
+    public void StationFee_DeductsFromRevenueCorrectly()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Venture() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пояс А", 4m, new Veldspar());
+        var contract = new TimeContract(belt, fleet, _mineralPriceList, 6m);
+        var station = new Station(0.10m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(32000m, completed.Revenue);
+        Assert.Equal(6000m, completed.RentPrice);
+        Assert.Equal(3200m, completed.Fee);
+        Assert.Equal(22800m, completed.Profit);
+    }
+
+    [Fact(DisplayName = "Сценарий 13: Отрицательная прибыль, контракт принимается")]
+    public void NegativeProfit_ContractIsStillCompleted()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Prospect() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Далекий пояс", 20m, new Veldspar());
+        var contract = new VolumeContract(belt, fleet, _mineralPriceList, 75m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.True(completed.Profit < 0m);
+        Assert.Equal(5600m, completed.Revenue);
+        Assert.Equal(13500m, completed.RentPrice);
+        Assert.Equal(-7900m, completed.Profit);
+    }
 }
+
