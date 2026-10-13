@@ -267,5 +267,61 @@ public class ContractScenarioTests
         Assert.Equal(13500m, completed.RentPrice);
         Assert.Equal(-7900m, completed.Profit);
     }
+
+    [Fact(DisplayName = "Сценарий 14: проверка скорости флота (минимальная из скоростей кораблей)")]
+    public void FleetSpeed_DeterminedBySlowestShip()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Prospect(), new Epithal() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пояс", 4m, new Veldspar());
+        var contract = new VolumeContract(belt, fleet, _mineralPriceList, 75m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(5m, completed.SpentTime);
+        Assert.Equal(75m, completed.ExtractedVolume);
+        Assert.Equal(10000m, completed.RentPrice);
+    }
+
+    [Fact(DisplayName = "Сценарий 15: корабли добывают вместе")]
+    public void Fleet_VentureAndProspect_MineTogetherInSingleCycle()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Venture(), new Prospect() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пояс", 4m, new Veldspar());
+        var contract = new VolumeContract(belt, fleet, _mineralPriceList, 175m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(1, completed.FlightCount);
+        Assert.Equal(3m, completed.SpentTime);
+        Assert.Equal(175m, completed.ExtractedVolume);
+        Assert.Equal(50, completed.RemainingOreUnits);
+        Assert.Equal(13600m, completed.Revenue);
+        Assert.Equal(7500m, completed.RentPrice);
+        Assert.Equal(6100m, completed.Profit);
+    }
+
+    [Fact(DisplayName = "Сценарий 16: перевыполнение плана на обьем")]
+    public void VolumeContract_OverfulfillsVolumeWhenCycleQuantized()
+    {
+        var calculator = new Calculator();
+        Fleet fleet = new(new List<Ship> { new Venture() }, new SharedHoldStrategy());
+        AsteroidBelt belt = new("Пояс", 4m, new Veldspar());
+        var contract = new VolumeContract(belt, fleet, _mineralPriceList, 150m);
+        var station = new Station(0m);
+
+        ContractResult result = calculator.Calculate(contract, station);
+
+        ContractResult.Completed completed = Assert.IsType<ContractResult.Completed>(result);
+        Assert.Equal(200m, completed.ExtractedVolume);
+        MineralStack tritanium = Assert.Single(completed.EarnedMinerals, m => m.Mineral is Tritanium);
+        Assert.Equal(4000, tritanium.Quantity);
+    }
 }
+
 
