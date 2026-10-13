@@ -15,7 +15,7 @@ public class StationState
     private readonly Dictionary<Mineral, int> _minerals = new();
 
     public IReadOnlyList<MineralStack> MinedMinerals =>
-        _minerals.Select(p => new MineralStack(p.Key, p.Value)).ToList();
+        _minerals.Where(p => p.Value > 0).Select(p => new MineralStack(p.Key, p.Value)).ToList();
 
     public StationState(IStation station)
     {

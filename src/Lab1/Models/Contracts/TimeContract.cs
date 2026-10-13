@@ -25,7 +25,7 @@ public record TimeContract : Contract
     {
         if (contractDuration <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(contractDuration), "Contract duration must be positive");
+            throw new ArgumentException("Contract duration must be positive");
         }
 
         _contractDuration = contractDuration;

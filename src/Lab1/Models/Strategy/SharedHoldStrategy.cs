@@ -15,8 +15,11 @@ public class SharedHoldStrategy : IHoldingStrategy
         decimal remaining = volume;
         ShipState currentShip = shipStates[shipIndex];
         decimal toCurrent = Math.Min(remaining, currentShip.FreeSpace);
-        currentShip.AddOre(toCurrent);
-        remaining -= toCurrent;
+        if (toCurrent > 0)
+        {
+            currentShip.AddOre(toCurrent);
+            remaining -= toCurrent;
+        }
 
         for (int i = 0; i < shipStates.Count && remaining > 0; i++)
         {
@@ -27,8 +30,11 @@ public class SharedHoldStrategy : IHoldingStrategy
 
             ShipState ship = shipStates[i];
             decimal toAdd = Math.Min(remaining, ship.FreeSpace);
-            ship.AddOre(toAdd);
-            remaining -= toAdd;
+            if (toAdd > 0)
+            {
+                ship.AddOre(toAdd);
+                remaining -= toAdd;
+            }
         }
 
         return true;

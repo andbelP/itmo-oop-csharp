@@ -10,12 +10,12 @@ public class MineralPriceList
     {
         if (mineral is null)
         {
-            throw new ArgumentNullException(nameof(mineral), "Mineral cannot be null.");
+            throw new ArgumentException("Mineral cannot be null.");
         }
 
         if (price <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(price), "Price must be positive.");
+            throw new ArgumentException("Price must be positive.");
         }
 
         Prices[mineral] = price;
@@ -26,7 +26,7 @@ public class MineralPriceList
     {
         if (mineral is null)
         {
-            throw new ArgumentNullException(nameof(mineral), "Mineral cannot be null.");
+            throw new ArgumentException("Mineral cannot be null.");
         }
 
         Prices.Remove(mineral);
@@ -42,7 +42,7 @@ public class MineralPriceList
     {
         if (!Prices.TryGetValue(mineral, out decimal price))
         {
-            throw new InvalidOperationException($"Price for mineral {mineral.Name} is not specified.");
+            throw new ArgumentException($"Price for mineral {mineral.Name} is not specified.");
         }
 
         return price;

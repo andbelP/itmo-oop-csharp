@@ -10,12 +10,12 @@ public record MineralStack
     {
         if (mineral is null)
         {
-            throw new ArgumentNullException(nameof(mineral), "Mineral cannot be null.");
+            throw new ArgumentException("Mineral cannot be null.");
         }
 
         if (quantity <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be positive.");
+            throw new ArgumentException("Quantity must be positive.");
         }
 
         Mineral = mineral;
