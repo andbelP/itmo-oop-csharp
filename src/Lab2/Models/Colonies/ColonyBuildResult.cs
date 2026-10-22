@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Colonies.Builders;
+namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Colonies;
 
 public abstract record ColonyBuildResult
 {

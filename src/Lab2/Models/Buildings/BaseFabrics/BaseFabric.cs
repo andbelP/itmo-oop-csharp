@@ -9,6 +9,7 @@ public record BaseFabric : Building, IPrototype<BaseFabric>
 
     internal BaseFabric(decimal cpuUsage, decimal pgUsage, PlanetType planetType, RecipeP0P1 recipe) : base(cpuUsage, pgUsage, planetType)
     {
+        ArgumentNullException.ThrowIfNull(recipe);
         Recipe = recipe;
     }
 

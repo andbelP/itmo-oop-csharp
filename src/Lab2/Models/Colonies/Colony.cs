@@ -4,8 +4,21 @@ using Itmo.ObjectOrientedProgramming.Lab2.Models.Planets;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Colonies;
 
-public record Colony(Planet Planet, CommandCenter CommandCenter, IReadOnlyList<Building> Buildings)
+public partial record Colony
 {
+    public Planet Planet { get; }
+
+    public CommandCenter CommandCenter { get; }
+
+    public IReadOnlyList<Building> Buildings { get; }
+
+    private Colony(Planet colonyPlanet, CommandCenter commandCenter, IReadOnlyList<Building> buildings)
+    {
+        Planet = colonyPlanet;
+        CommandCenter = commandCenter;
+        Buildings = buildings.ToList().AsReadOnly();
+    }
+
     public ColonyCopyResult Copy(Planet targetPlanet)
     {
         if (Planet.PlanetType != targetPlanet.PlanetType)

@@ -1,3 +1,20 @@
 namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Materials.P2Materials;
 
-public record MaterialP2Stack(MaterialP2 Material, decimal Quantity);
+public record MaterialP2Stack
+{
+    public MaterialP2 Material { get; }
+
+    public decimal Quantity { get; }
+
+    public MaterialP2Stack(MaterialP2 material, decimal quantity)
+    {
+        ArgumentNullException.ThrowIfNull(material);
+        if (quantity < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be non-negative.");
+        }
+
+        Material = material;
+        Quantity = quantity;
+    }
+}

@@ -61,7 +61,7 @@ public class MoonMiningBuildingParameters : IBuildingsParameters
             }
         }
 
-        throw new ArgumentException("Invalid Command Center level");
+        throw new ArgumentException("Invalid Command Center level", nameof(level));
     }
 
     public decimal GetCommandCenterPg(int level)
@@ -99,16 +99,28 @@ public class MoonMiningBuildingParameters : IBuildingsParameters
             }
         }
 
-        throw new ArgumentException("Invalid Command Center level");
+        throw new ArgumentException("Invalid Command Center level", nameof(level));
     }
 
     public decimal GetExtractorCpuUsage(MaterialP0 material, int workersCount)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        if (workersCount < 1 || workersCount > 10)
+        {
+            throw new ArgumentException("workersCount must be between 1 and 10.", nameof(workersCount));
+        }
+
         return 400 + (110 * workersCount);
     }
 
     public decimal GetExtractorPgUsage(MaterialP0 material, int workersCount)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        if (workersCount < 1 || workersCount > 10)
+        {
+            throw new ArgumentException("workersCount must be between 1 and 10.", nameof(workersCount));
+        }
+
         return 2600 + (550 * workersCount);
     }
 }
