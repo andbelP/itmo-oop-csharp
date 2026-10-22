@@ -15,6 +15,7 @@ public class BarrenFabric : IBuildingsFabric
 
     public BarrenFabric(IBuildingsParameters parameters)
     {
+        ArgumentNullException.ThrowIfNull(parameters);
         _parameters = parameters;
     }
 
@@ -25,6 +26,7 @@ public class BarrenFabric : IBuildingsFabric
 
     public BaseFabric CreateBaseFabric(RecipeP0P1 recipe)
     {
+        ArgumentNullException.ThrowIfNull(recipe);
         return new BaseFabric(
             _parameters.GetBaseFabricCpuUsage(recipe),
             _parameters.GetBaseFabricPgUsage(recipe),
@@ -34,6 +36,7 @@ public class BarrenFabric : IBuildingsFabric
 
     public AdvancedFabric CreateAdvancedFabric(RecipeP1P2 recipe)
     {
+        ArgumentNullException.ThrowIfNull(recipe);
         return new AdvancedFabric(
             _parameters.GetAdvancedFabricCpuUsage(recipe),
             _parameters.GetAdvancedFabricPgUsage(recipe),
@@ -43,6 +46,7 @@ public class BarrenFabric : IBuildingsFabric
 
     public Extractor CreateExtractor(MaterialP0 material, int countOfWorkers)
     {
+        ArgumentNullException.ThrowIfNull(material);
         return new Extractor(
             _parameters.GetExtractorCpuUsage(material, countOfWorkers),
             _parameters.GetExtractorPgUsage(material, countOfWorkers),

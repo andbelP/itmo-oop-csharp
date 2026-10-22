@@ -17,6 +17,14 @@ public class MaterialStorage
 
     public void AppendMaterial(MaterialP0 material, decimal quantity)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        ArgumentOutOfRangeException.ThrowIfNegative(quantity);
+
+        if (quantity == 0)
+        {
+            return;
+        }
+
         bool result = _storageP0.TryAdd(material,  quantity);
         if (!result)
         {
@@ -26,6 +34,14 @@ public class MaterialStorage
 
     public void AppendMaterial(MaterialP1 material, decimal quantity)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        ArgumentOutOfRangeException.ThrowIfNegative(quantity);
+
+        if (quantity == 0)
+        {
+            return;
+        }
+
         bool result = _storageP1.TryAdd(material,  quantity);
         if (!result)
         {
@@ -35,6 +51,14 @@ public class MaterialStorage
 
     public void AppendMaterial(MaterialP2 material, decimal quantity)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        ArgumentOutOfRangeException.ThrowIfNegative(quantity);
+
+        if (quantity == 0)
+        {
+            return;
+        }
+
         bool result = _storageP2.TryAdd(material,  quantity);
         if (!result)
         {
@@ -44,6 +68,14 @@ public class MaterialStorage
 
     public bool DecreaseMaterial(MaterialP0 material, decimal quantity)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        ArgumentOutOfRangeException.ThrowIfNegative(quantity);
+
+        if (quantity == 0)
+        {
+            return true;
+        }
+
         if (quantity > _storageP0.GetValueOrDefault(material))
         {
             return false;
@@ -55,6 +87,14 @@ public class MaterialStorage
 
     public bool DecreaseMaterial(MaterialP1 material, decimal quantity)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        ArgumentOutOfRangeException.ThrowIfNegative(quantity);
+
+        if (quantity == 0)
+        {
+            return true;
+        }
+
         if (quantity > _storageP1.GetValueOrDefault(material))
         {
             return false;
@@ -66,6 +106,14 @@ public class MaterialStorage
 
     public bool DecreaseMaterial(MaterialP2 material, decimal quantity)
     {
+        ArgumentNullException.ThrowIfNull(material);
+        ArgumentOutOfRangeException.ThrowIfNegative(quantity);
+
+        if (quantity == 0)
+        {
+            return true;
+        }
+
         if (quantity > _storageP2.GetValueOrDefault(material))
         {
             return false;
@@ -77,16 +125,19 @@ public class MaterialStorage
 
     public decimal GetMaterialQuantity(MaterialP0 material)
     {
+        ArgumentNullException.ThrowIfNull(material);
         return _storageP0.GetValueOrDefault(material);
     }
 
     public decimal GetMaterialQuantity(MaterialP1 material)
     {
+        ArgumentNullException.ThrowIfNull(material);
         return _storageP1.GetValueOrDefault(material);
     }
 
     public decimal GetMaterialQuantity(MaterialP2 material)
     {
+        ArgumentNullException.ThrowIfNull(material);
         return _storageP2.GetValueOrDefault(material);
     }
 

@@ -21,6 +21,7 @@ public partial record Colony
 
     public ColonyCopyResult Copy(Planet targetPlanet)
     {
+        ArgumentNullException.ThrowIfNull(targetPlanet);
         if (Planet.PlanetType != targetPlanet.PlanetType)
         {
             return new ColonyCopyResult.Failure("Planet types are different");
