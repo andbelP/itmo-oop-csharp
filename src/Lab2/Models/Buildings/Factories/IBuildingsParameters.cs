@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab2.Models.Materials.P0Materials;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Recipes.RecipesP0P1;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Recipes.RecipesP1P2;
 
-namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Fabrics;
+namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Factories;
 
 public interface IBuildingsParameters
 {
@@ -14,11 +14,11 @@ public interface IBuildingsParameters
 
     decimal GetExtractorPgUsage(MaterialP0 material, int workersCount);
 
-    decimal GetBaseFabricCpuUsage(RecipeP0P1 recipe);
+    decimal GetBaseFactoryCpuUsage(RecipeP0P1 recipe);
 
-    decimal GetBaseFabricPgUsage(RecipeP0P1 recipe);
+    decimal GetBaseFactoryPgUsage(RecipeP0P1 recipe);
 
-    decimal GetAdvancedFabricCpuUsage(RecipeP1P2 recipe);
+    decimal GetAdvancedFactoryCpuUsage(RecipeP1P2 recipe);
 
-    decimal GetAdvancedFabricPgUsage(RecipeP1P2 recipeP0P1);
+    decimal GetAdvancedFactoryPgUsage(RecipeP1P2 recipeP0P1);
 }

@@ -2,26 +2,26 @@ using Itmo.ObjectOrientedProgramming.Lab2.Models.Materials.P0Materials;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Recipes.RecipesP0P1;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Recipes.RecipesP1P2;
 
-namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Fabrics;
+namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Factories;
 
 public class MoonMiningBuildingParameters : IBuildingsParameters
 {
-    public decimal GetAdvancedFabricCpuUsage(RecipeP1P2 recipe)
+    public decimal GetAdvancedFactoryCpuUsage(RecipeP1P2 recipe)
     {
         return 500m;
     }
 
-    public decimal GetBaseFabricCpuUsage(RecipeP0P1 recipe)
+    public decimal GetBaseFactoryCpuUsage(RecipeP0P1 recipe)
     {
         return 200m;
     }
 
-    public decimal GetAdvancedFabricPgUsage(RecipeP1P2 recipeP0P1)
+    public decimal GetAdvancedFactoryPgUsage(RecipeP1P2 recipeP0P1)
     {
         return 700m;
     }
 
-    public decimal GetBaseFabricPgUsage(RecipeP0P1 recipe)
+    public decimal GetBaseFactoryPgUsage(RecipeP0P1 recipe)
     {
         return 800m;
     }

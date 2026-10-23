@@ -1,7 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab2.Calculations.Storages;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings;
-using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.AdvancedFabrics;
-using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.BaseFabrics;
+using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.AdvancedFactories;
+using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.BaseFactories;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Extractors;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Colonies;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Materials.P0Materials;
@@ -21,8 +21,8 @@ public class Calculator
 
         MaterialStorage storage = new();
         List<Extractor> extractors = new();
-        List<BaseFabric> baseFabrics = new();
-        List<AdvancedFabric> advancedFabrics = new();
+        List<BaseFactory> baseFactories = new();
+        List<AdvancedFactory> advancedFactories = new();
         foreach (Building building in colony.Buildings)
         {
             switch (building)
@@ -30,11 +30,11 @@ public class Calculator
                 case Extractor ex:
                     extractors.Add(ex);
                     break;
-                case BaseFabric bf:
-                    baseFabrics.Add(bf);
+                case BaseFactory bf:
+                    baseFactories.Add(bf);
                     break;
-                case AdvancedFabric adv:
-                    advancedFabrics.Add(adv);
+                case AdvancedFactory adv:
+                    advancedFactories.Add(adv);
                     break;
             }
         }
@@ -46,10 +46,10 @@ public class Calculator
                 storage.AppendMaterial(extractor.Material, extractor.TotalExtractionPerHour);
             }
 
-            foreach (BaseFabric baseFabric in baseFabrics)
+            foreach (BaseFactory baseFactory in baseFactories)
             {
                 bool canProcess = true;
-                foreach (MaterialP0Stack matetialStack in baseFabric.Recipe.From)
+                foreach (MaterialP0Stack matetialStack in baseFactory.Recipe.From)
                 {
                     if (storage.GetMaterialQuantity(matetialStack.Material) < matetialStack.Quantity)
                     {
@@ -59,18 +59,18 @@ public class Calculator
 
                 if (canProcess)
                 {
-                    storage.AppendMaterial(baseFabric.Recipe.To.Material, baseFabric.Recipe.To.Quantity);
-                    foreach (MaterialP0Stack materialStack in baseFabric.Recipe.From)
+                    storage.AppendMaterial(baseFactory.Recipe.To.Material, baseFactory.Recipe.To.Quantity);
+                    foreach (MaterialP0Stack materialStack in baseFactory.Recipe.From)
                     {
                         storage.DecreaseMaterial(materialStack.Material,  materialStack.Quantity);
                     }
                 }
             }
 
-            foreach (AdvancedFabric advancedFabric in advancedFabrics)
+            foreach (AdvancedFactory advancedFactory in advancedFactories)
             {
                 bool canProcess = true;
-                foreach (MaterialP1Stack materialStack in advancedFabric.Recipe.From)
+                foreach (MaterialP1Stack materialStack in advancedFactory.Recipe.From)
                 {
                     if (storage.GetMaterialQuantity(materialStack.Material) < materialStack.Quantity)
                     {
@@ -80,8 +80,8 @@ public class Calculator
 
                 if (canProcess)
                 {
-                    storage.AppendMaterial(advancedFabric.Recipe.To.Material, advancedFabric.Recipe.To.Quantity);
-                    foreach (MaterialP1Stack materialStack in advancedFabric.Recipe.From)
+                    storage.AppendMaterial(advancedFactory.Recipe.To.Material, advancedFactory.Recipe.To.Quantity);
+                    foreach (MaterialP1Stack materialStack in advancedFactory.Recipe.From)
                     {
                         storage.DecreaseMaterial(materialStack.Material,  materialStack.Quantity);
                     }

@@ -1,5 +1,5 @@
-using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.AdvancedFabrics;
-using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.BaseFabrics;
+using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.AdvancedFactories;
+using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.BaseFactories;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.CommandCenters;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Extractors;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Materials.P0Materials;
@@ -7,13 +7,13 @@ using Itmo.ObjectOrientedProgramming.Lab2.Models.Planets.PlanetTypes;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Recipes.RecipesP0P1;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Recipes.RecipesP1P2;
 
-namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Fabrics;
+namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Factories;
 
-public class TemperateFabric : IBuildingsFabric
+public class LavaFactory : IBuildingsFactory
 {
     private readonly IBuildingsParameters _parameters;
 
-    public TemperateFabric(IBuildingsParameters parameters)
+    public LavaFactory(IBuildingsParameters parameters)
     {
         ArgumentNullException.ThrowIfNull(parameters);
         _parameters = parameters;
@@ -21,26 +21,26 @@ public class TemperateFabric : IBuildingsFabric
 
     public CommandCenter CreateCommandCenter(int level)
     {
-        return new CommandCenter(level, _parameters.GetCommandCenterCpu(level), _parameters.GetCommandCenterPg(level), new TemperatePlanetType());
+        return new CommandCenter(level, _parameters.GetCommandCenterCpu(level), _parameters.GetCommandCenterPg(level), new LavaPlanetType());
     }
 
-    public BaseFabric CreateBaseFabric(RecipeP0P1 recipe)
+    public BaseFactory CreateBaseFactory(RecipeP0P1 recipe)
     {
         ArgumentNullException.ThrowIfNull(recipe);
-        return new BaseFabric(
-            _parameters.GetBaseFabricCpuUsage(recipe),
-            _parameters.GetBaseFabricPgUsage(recipe),
-            new TemperatePlanetType(),
+        return new BaseFactory(
+            _parameters.GetBaseFactoryCpuUsage(recipe),
+            _parameters.GetBaseFactoryPgUsage(recipe),
+            new LavaPlanetType(),
             recipe);
     }
 
-    public AdvancedFabric CreateAdvancedFabric(RecipeP1P2 recipe)
+    public AdvancedFactory CreateAdvancedFactory(RecipeP1P2 recipe)
     {
         ArgumentNullException.ThrowIfNull(recipe);
-        return new AdvancedFabric(
-            _parameters.GetAdvancedFabricCpuUsage(recipe),
-            _parameters.GetAdvancedFabricPgUsage(recipe),
-            new TemperatePlanetType(),
+        return new AdvancedFactory(
+            _parameters.GetAdvancedFactoryCpuUsage(recipe),
+            _parameters.GetAdvancedFactoryPgUsage(recipe),
+            new LavaPlanetType(),
             recipe);
     }
 
@@ -50,7 +50,7 @@ public class TemperateFabric : IBuildingsFabric
         return new Extractor(
             _parameters.GetExtractorCpuUsage(material, countOfWorkers),
             _parameters.GetExtractorPgUsage(material, countOfWorkers),
-            new TemperatePlanetType(),
+            new LavaPlanetType(),
             countOfWorkers,
             material);
     }
