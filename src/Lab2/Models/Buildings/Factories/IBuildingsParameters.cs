@@ -6,19 +6,19 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Factories;
 
 public interface IBuildingsParameters
 {
-    decimal GetCommandCenterCpu(int level);
+    int GetCommandCenterCpu(int level);
 
-    decimal GetCommandCenterPg(int level);
+    int GetCommandCenterPg(int level);
 
-    decimal GetExtractorCpuUsage(MaterialP0 material, int workersCount);
+    int GetExtractorCpuUsage(MaterialP0 material, int workersCount);
 
-    decimal GetExtractorPgUsage(MaterialP0 material, int workersCount);
+    int GetExtractorPgUsage(MaterialP0 material, int workersCount);
 
-    decimal GetBaseFactoryCpuUsage(RecipeP0P1 recipe);
+    int GetBaseFactoryCpuUsage(RecipeP0P1 recipe);
 
-    decimal GetBaseFactoryPgUsage(RecipeP0P1 recipe);
+    int GetBaseFactoryPgUsage(RecipeP0P1 recipe);
 
-    decimal GetAdvancedFactoryCpuUsage(RecipeP1P2 recipe);
+    int GetAdvancedFactoryCpuUsage(RecipeP1P2 recipe);
 
-    decimal GetAdvancedFactoryPgUsage(RecipeP1P2 recipeP0P1);
+    int GetAdvancedFactoryPgUsage(RecipeP1P2 recipeP0P1);
 }

@@ -7,7 +7,7 @@ public record BaseFactory : Building, IPrototype<BaseFactory>
 {
     public RecipeP0P1 Recipe { get; }
 
-    internal BaseFactory(decimal cpuUsage, decimal pgUsage, PlanetType planetType, RecipeP0P1 recipe) : base(cpuUsage, pgUsage, planetType)
+    internal BaseFactory(int cpuUsage, int pgUsage, PlanetType planetType, RecipeP0P1 recipe) : base(cpuUsage, pgUsage, planetType)
     {
         ArgumentNullException.ThrowIfNull(recipe);
         Recipe = recipe;

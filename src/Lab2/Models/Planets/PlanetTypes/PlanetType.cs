@@ -6,14 +6,14 @@ public abstract record PlanetType
 {
     public string Name { get; }
 
-    public IReadOnlyDictionary<MaterialP0, decimal> MaterialAbundance { get; }
+    public IReadOnlyDictionary<MaterialP0, int> MaterialAbundance { get; }
 
-    protected PlanetType(string name, IReadOnlyDictionary<MaterialP0, decimal> materialAbundance)
+    protected PlanetType(string name, IReadOnlyDictionary<MaterialP0, int> materialAbundance)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentNullException.ThrowIfNull(materialAbundance);
 
-        foreach (KeyValuePair<MaterialP0, decimal> entry in materialAbundance)
+        foreach (KeyValuePair<MaterialP0, int> entry in materialAbundance)
         {
             if (entry.Key is null)
             {

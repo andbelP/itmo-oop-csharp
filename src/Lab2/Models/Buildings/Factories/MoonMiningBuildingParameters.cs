@@ -6,27 +6,27 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Factories;
 
 public class MoonMiningBuildingParameters : IBuildingsParameters
 {
-    public decimal GetAdvancedFactoryCpuUsage(RecipeP1P2 recipe)
+    public int GetAdvancedFactoryCpuUsage(RecipeP1P2 recipe)
     {
-        return 500m;
+        return 500;
     }
 
-    public decimal GetBaseFactoryCpuUsage(RecipeP0P1 recipe)
+    public int GetBaseFactoryCpuUsage(RecipeP0P1 recipe)
     {
-        return 200m;
+        return 200;
     }
 
-    public decimal GetAdvancedFactoryPgUsage(RecipeP1P2 recipeP0P1)
+    public int GetAdvancedFactoryPgUsage(RecipeP1P2 recipeP0P1)
     {
-        return 700m;
+        return 700;
     }
 
-    public decimal GetBaseFactoryPgUsage(RecipeP0P1 recipe)
+    public int GetBaseFactoryPgUsage(RecipeP0P1 recipe)
     {
-        return 800m;
+        return 800;
     }
 
-    public decimal GetCommandCenterCpu(int level)
+    public int GetCommandCenterCpu(int level)
     {
         switch (level)
         {
@@ -37,34 +37,34 @@ public class MoonMiningBuildingParameters : IBuildingsParameters
 
             case 1:
             {
-                return 7057m;
+                return 7057;
             }
 
             case 2:
             {
-                return 12136m;
+                return 12136;
             }
 
             case 3:
             {
-                return 17215m;
+                return 17215;
             }
 
             case 4:
             {
-                return 21315m;
+                return 21315;
             }
 
             case 5:
             {
-                return 25415m;
+                return 25415;
             }
         }
 
         throw new ArgumentException("Invalid Command Center level", nameof(level));
     }
 
-    public decimal GetCommandCenterPg(int level)
+    public int GetCommandCenterPg(int level)
     {
         switch (level)
         {
@@ -102,7 +102,7 @@ public class MoonMiningBuildingParameters : IBuildingsParameters
         throw new ArgumentException("Invalid Command Center level", nameof(level));
     }
 
-    public decimal GetExtractorCpuUsage(MaterialP0 material, int workersCount)
+    public int GetExtractorCpuUsage(MaterialP0 material, int workersCount)
     {
         ArgumentNullException.ThrowIfNull(material);
         if (workersCount < 1 || workersCount > 10)
@@ -113,7 +113,7 @@ public class MoonMiningBuildingParameters : IBuildingsParameters
         return 400 + (110 * workersCount);
     }
 
-    public decimal GetExtractorPgUsage(MaterialP0 material, int workersCount)
+    public int GetExtractorPgUsage(MaterialP0 material, int workersCount)
     {
         ArgumentNullException.ThrowIfNull(material);
         if (workersCount < 1 || workersCount > 10)

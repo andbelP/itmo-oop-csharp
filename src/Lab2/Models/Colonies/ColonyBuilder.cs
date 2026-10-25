@@ -48,8 +48,8 @@ public partial record Colony
                 return new ColonyBuildResult.Failure("command center's planet type is not equal to the planet's planet type");
             }
 
-            decimal cpuSum = 0;
-            decimal pgSum = 0;
+            int cpuSum = 0;
+            int pgSum = 0;
 
             foreach (Building building in _buildings)
             {

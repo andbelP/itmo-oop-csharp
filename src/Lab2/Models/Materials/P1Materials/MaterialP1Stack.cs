@@ -4,9 +4,9 @@ public record MaterialP1Stack
 {
     public MaterialP1 Material { get; }
 
-    public decimal Quantity { get; }
+    public int Quantity { get; }
 
-    public MaterialP1Stack(MaterialP1 material, decimal quantity)
+    public MaterialP1Stack(MaterialP1 material, int quantity)
     {
         ArgumentNullException.ThrowIfNull(material);
         if (quantity < 0)

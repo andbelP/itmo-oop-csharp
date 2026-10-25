@@ -6,7 +6,7 @@ public record TemperatePlanetType : PlanetType
 {
     public TemperatePlanetType() : base(
         "Temperate",
-        new Dictionary<MaterialP0, decimal>
+        new Dictionary<MaterialP0, int>
         {
             [new MaterialP0("Complex Organisms")] = 1000,
             [new MaterialP0("Autotrophs")] = 1500,

@@ -10,9 +10,9 @@ public partial record Colony
 
     public CommandCenter CommandCenter { get; }
 
-    public decimal TotalCpuUsage => Buildings.Sum(m => m.CpuUsage);
+    public int TotalCpuUsage => Buildings.Sum(m => m.CpuUsage);
 
-    public decimal TotalPgUsage => Buildings.Sum(m => m.PgUsage);
+    public int TotalPgUsage => Buildings.Sum(m => m.PgUsage);
 
     public IReadOnlyList<Building> Buildings { get; }
 

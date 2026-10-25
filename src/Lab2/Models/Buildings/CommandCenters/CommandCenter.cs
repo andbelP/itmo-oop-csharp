@@ -7,13 +7,13 @@ public record CommandCenter
 {
     public int Level { get; }
 
-    public decimal CpuPower { get; }
+    public int CpuPower { get; }
 
-    public decimal PgPower { get; }
+    public int PgPower { get; }
 
     public PlanetType PlanetType { get; }
 
-    internal CommandCenter(int level, decimal cpuPower, decimal pgPower, PlanetType planetType)
+    internal CommandCenter(int level, int cpuPower, int pgPower, PlanetType planetType)
     {
         if (level > 5 || level < 0)
         {

@@ -6,7 +6,7 @@ public record BarrenPlanetType : PlanetType
 {
     public BarrenPlanetType() : base(
         "Barren",
-        new Dictionary<MaterialP0, decimal>
+        new Dictionary<MaterialP0, int>
         {
             [new MaterialP0("Base Metals")] = 1500,
             [new MaterialP0("Noble Metals")] = 1500,

@@ -6,16 +6,16 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Calculations.Storages;
 
 public class MaterialStorage
 {
-    private readonly Dictionary<MaterialP0, decimal> _storageP0 = new();
-    private readonly Dictionary<MaterialP1, decimal> _storageP1 = new();
-    private readonly Dictionary<MaterialP2, decimal> _storageP2 = new();
+    private readonly Dictionary<MaterialP0, int> _storageP0 = new();
+    private readonly Dictionary<MaterialP1, int> _storageP1 = new();
+    private readonly Dictionary<MaterialP2, int> _storageP2 = new();
 
     public record MaterialStorageSnapshot(
         IReadOnlyCollection<MaterialP0Stack> MaterialsP0,
         IReadOnlyCollection<MaterialP1Stack> MaterialsP1,
         IReadOnlyCollection<MaterialP2Stack> MaterialsP2);
 
-    public void AppendMaterial(MaterialP0 material, decimal quantity)
+    public void AppendMaterial(MaterialP0 material, int quantity)
     {
         ArgumentNullException.ThrowIfNull(material);
         ArgumentOutOfRangeException.ThrowIfNegative(quantity);
@@ -32,7 +32,7 @@ public class MaterialStorage
         }
     }
 
-    public void AppendMaterial(MaterialP1 material, decimal quantity)
+    public void AppendMaterial(MaterialP1 material, int quantity)
     {
         ArgumentNullException.ThrowIfNull(material);
         ArgumentOutOfRangeException.ThrowIfNegative(quantity);
@@ -49,7 +49,7 @@ public class MaterialStorage
         }
     }
 
-    public void AppendMaterial(MaterialP2 material, decimal quantity)
+    public void AppendMaterial(MaterialP2 material, int quantity)
     {
         ArgumentNullException.ThrowIfNull(material);
         ArgumentOutOfRangeException.ThrowIfNegative(quantity);
@@ -66,7 +66,7 @@ public class MaterialStorage
         }
     }
 
-    public bool DecreaseMaterial(MaterialP0 material, decimal quantity)
+    public bool DecreaseMaterial(MaterialP0 material, int quantity)
     {
         ArgumentNullException.ThrowIfNull(material);
         ArgumentOutOfRangeException.ThrowIfNegative(quantity);
@@ -85,7 +85,7 @@ public class MaterialStorage
         return true;
     }
 
-    public bool DecreaseMaterial(MaterialP1 material, decimal quantity)
+    public bool DecreaseMaterial(MaterialP1 material, int quantity)
     {
         ArgumentNullException.ThrowIfNull(material);
         ArgumentOutOfRangeException.ThrowIfNegative(quantity);
@@ -104,7 +104,7 @@ public class MaterialStorage
         return true;
     }
 
-    public bool DecreaseMaterial(MaterialP2 material, decimal quantity)
+    public bool DecreaseMaterial(MaterialP2 material, int quantity)
     {
         ArgumentNullException.ThrowIfNull(material);
         ArgumentOutOfRangeException.ThrowIfNegative(quantity);
@@ -123,19 +123,19 @@ public class MaterialStorage
         return true;
     }
 
-    public decimal GetMaterialQuantity(MaterialP0 material)
+    public int GetMaterialQuantity(MaterialP0 material)
     {
         ArgumentNullException.ThrowIfNull(material);
         return _storageP0.GetValueOrDefault(material);
     }
 
-    public decimal GetMaterialQuantity(MaterialP1 material)
+    public int GetMaterialQuantity(MaterialP1 material)
     {
         ArgumentNullException.ThrowIfNull(material);
         return _storageP1.GetValueOrDefault(material);
     }
 
-    public decimal GetMaterialQuantity(MaterialP2 material)
+    public int GetMaterialQuantity(MaterialP2 material)
     {
         ArgumentNullException.ThrowIfNull(material);
         return _storageP2.GetValueOrDefault(material);

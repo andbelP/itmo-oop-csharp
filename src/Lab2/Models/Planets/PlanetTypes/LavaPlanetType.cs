@@ -6,7 +6,7 @@ public record LavaPlanetType : PlanetType
 {
     public LavaPlanetType() : base(
         "Lava",
-        new Dictionary<MaterialP0, decimal>
+        new Dictionary<MaterialP0, int>
         {
             [new MaterialP0("Base Metals")] = 1000,
             [new MaterialP0("Heavy Metals")] = 1500,

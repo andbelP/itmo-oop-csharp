@@ -9,9 +9,9 @@ public record Extractor : Building, IPrototype<Extractor>
 
     public MaterialP0 Material { get; }
 
-    public decimal TotalExtractionPerHour => CountOfWorkers * PlanetType.MaterialAbundance[Material];
+    public int TotalExtractionPerHour => CountOfWorkers * PlanetType.MaterialAbundance[Material];
 
-    internal Extractor(decimal cpuUsage, decimal pgUsage, PlanetType planetType, int countOfWorkers, MaterialP0 material) : base(
+    internal Extractor(int cpuUsage, int pgUsage, PlanetType planetType, int countOfWorkers, MaterialP0 material) : base(
         cpuUsage,
         pgUsage,
         planetType)

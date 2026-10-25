@@ -4,15 +4,15 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings;
 
 public abstract record Building : IPrototype<Building>
 {
-    public decimal CpuUsage { get; }
+    public int CpuUsage { get; }
 
-    public decimal PgUsage { get; }
+    public int PgUsage { get; }
 
     public PlanetType PlanetType { get; }
 
     public abstract Building Copy();
 
-    protected Building(decimal cpuUsage, decimal pgUsage, PlanetType planetType)
+    protected Building(int cpuUsage, int pgUsage, PlanetType planetType)
     {
         if (cpuUsage < 0)
         {
