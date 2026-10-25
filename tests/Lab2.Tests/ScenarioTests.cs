@@ -145,6 +145,187 @@ public class ScenarioTests
         Assert.Contains("Planet types", failure.Reason, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact(DisplayName = "Сборка колонии на Temperate планете (Fertilizer)")]
+    public void TemperateColonyBuildTest()
+    {
+        // Arrange
+        MoonMiningRecipeCatalog catalog = new();
+        TemperateFactory factory = new(new MoonMiningBuildingParameters());
+        RecipeP0P1 bacteriaRecipe = catalog.GetRecipe(new MaterialP1("Bacteria")) ?? throw new ArgumentException("Recipe not found");
+        RecipeP0P1 proteinsRecipe = catalog.GetRecipe(new MaterialP1("Proteins")) ?? throw new ArgumentException("Recipe not found");
+        RecipeP1P2 fertilizerRecipe = catalog.GetRecipe(new MaterialP2("Fertilizer")) ?? throw new ArgumentException("Recipe not found");
+
+        IColonyBuilder builder = Colony.CreateBuilder
+            .WithPlanet(new Planet("Temperate-I", new TemperatePlanetType()))
+            .WithCommandCenter(factory.CreateCommandCenter(3))
+            .WithBuilding(factory.CreateExtractor(new MaterialP0("Microorganisms"), 4))
+            .WithBuilding(factory.CreateExtractor(new MaterialP0("Complex Organisms"), 4))
+            .WithBuilding(factory.CreateBaseFactory(bacteriaRecipe))
+            .WithBuilding(factory.CreateBaseFactory(proteinsRecipe))
+            .WithBuilding(factory.CreateAdvancedFactory(fertilizerRecipe));
+
+        // Act
+        ColonyBuildResult result = builder.Build();
+
+        // Assert
+        ColonyBuildResult.Success success = Assert.IsType<ColonyBuildResult.Success>(result);
+        Assert.Equal(17215, success.Colony.CommandCenter.CpuPower);
+    }
+
+    [Fact(DisplayName = "Сборка колонии на Lava планете")]
+    public void LavaColonyBuildTest()
+    {
+        // Arrange
+        MoonMiningRecipeCatalog catalog = new();
+        LavaFactory factory = new(new MoonMiningBuildingParameters());
+        RecipeP0P1 reactiveMetalsRecipe = catalog.GetRecipe(new MaterialP1("Reactive Metals")) ?? throw new ArgumentException("Recipe not found");
+        RecipeP0P1 toxicMetalsRecipe = catalog.GetRecipe(new MaterialP1("Toxic Metals")) ?? throw new ArgumentException("Recipe not found");
+        RecipeP1P2 constructionBlocksRecipe = catalog.GetRecipe(new MaterialP2("Construction Blocks")) ?? throw new ArgumentException("Recipe not found");
+
+        IColonyBuilder builder = Colony.CreateBuilder
+            .WithPlanet(new Planet("Lava-I", new LavaPlanetType()))
+            .WithCommandCenter(factory.CreateCommandCenter(3))
+            .WithBuilding(factory.CreateExtractor(new MaterialP0("Base Metals"), 6))
+            .WithBuilding(factory.CreateExtractor(new MaterialP0("Heavy Metals"), 4))
+            .WithBuilding(factory.CreateBaseFactory(reactiveMetalsRecipe))
+            .WithBuilding(factory.CreateBaseFactory(toxicMetalsRecipe))
+            .WithBuilding(factory.CreateAdvancedFactory(constructionBlocksRecipe));
+
+        // Act
+        ColonyBuildResult result = builder.Build();
+
+        // Assert
+        Assert.IsType<ColonyBuildResult.Success>(result);
+    }
+
+    [Fact(DisplayName = "Нехватка CPU, уровень 0")]
+    public void ColonyBuildWithInsufficientCpuTest()
+    {
+        // Arrange
+        IColonyBuilder builder = CreateMechanicalPartsColonyBuilder(0);
+
+        // Act
+        ColonyBuildResult result = builder.Build();
+
+        // Assert
+        Assert.IsType<ColonyBuildResult.Failure>(result);
+    }
+
+    [Fact(DisplayName = "Только экстракторы")]
+    public void ExtractorsOnlyProductionTest()
+    {
+        // Arrange
+        BarrenFactory factory = new(new MoonMiningBuildingParameters());
+        IColonyBuilder builder = Colony.CreateBuilder
+            .WithPlanet(new Planet("Barren-I", new BarrenPlanetType()))
+            .WithCommandCenter(factory.CreateCommandCenter(1))
+            .WithBuilding(factory.CreateExtractor(new MaterialP0("Base Metals"), 1));
+
+        Colony colony = Assert.IsType<ColonyBuildResult.Success>(builder.Build()).Colony;
+        Calculator calculator = new();
+
+        // Act
+        CalculationResult result = calculator.Calculate(colony, 1);
+
+        // Assert
+        CalculationResult.Success success = Assert.IsType<CalculationResult.Success>(result);
+        MaterialP0Stack baseMetals = success.MaterialsP0.First(m => m.Material == new MaterialP0("Base Metals"));
+        Assert.Equal(1500, baseMetals.Quantity);
+        Assert.Empty(success.MaterialsP1);
+        Assert.Empty(success.MaterialsP2);
+    }
+
+    [Fact(DisplayName = "Копирование колонии на Temperate")]
+    public void ColonyCopyToTemperatePlanetFailsTest()
+    {
+        // Arrange
+        Colony colony = Assert.IsType<ColonyBuildResult.Success>(CreateMechanicalPartsColonyBuilder(2).Build()).Colony;
+        Planet targetPlanet = new("Temperate-I", new TemperatePlanetType());
+
+        // Act
+        ColonyCopyResult result = colony.Copy(targetPlanet);
+
+        // Assert
+        Assert.IsType<ColonyCopyResult.Failure>(result);
+    }
+
+    [Fact(DisplayName = "В колонии только командный центр")]
+    public void EmptyColonyBuildTest()
+    {
+        // Arrange
+        BarrenFactory factory = new(new MoonMiningBuildingParameters());
+        IColonyBuilder builder = Colony.CreateBuilder
+            .WithPlanet(new Planet("Barren-I", new BarrenPlanetType()))
+            .WithCommandCenter(factory.CreateCommandCenter(0));
+
+        // Act
+        ColonyBuildResult result = builder.Build();
+
+        // Assert
+        ColonyBuildResult.Success success = Assert.IsType<ColonyBuildResult.Success>(result);
+        Assert.Empty(success.Colony.Buildings);
+        Assert.Equal(0, success.Colony.TotalCpuUsage);
+        Assert.Equal(0, success.Colony.TotalPgUsage);
+    }
+
+    [Fact(DisplayName = "Производство пустой колонии")]
+    public void EmptyColonyProductionTest()
+    {
+        // Arrange
+        BarrenFactory factory = new(new MoonMiningBuildingParameters());
+        Colony colony = Assert.IsType<ColonyBuildResult.Success>(
+            Colony.CreateBuilder
+                .WithPlanet(new Planet("Barren-I", new BarrenPlanetType()))
+                .WithCommandCenter(factory.CreateCommandCenter(0))
+                .Build()).Colony;
+        Calculator calculator = new();
+
+        // Act
+        CalculationResult result = calculator.Calculate(colony, 10);
+
+        // Assert
+        CalculationResult.Success success = Assert.IsType<CalculationResult.Success>(result);
+        Assert.Empty(success.MaterialsP0);
+        Assert.Empty(success.MaterialsP1);
+        Assert.Empty(success.MaterialsP2);
+    }
+
+    [Fact(DisplayName = "Кол-во часов отрицательное")]
+    public void CalculationWithZeroHoursThrowsTest()
+    {
+        // Arrange
+        BarrenFactory factory = new(new MoonMiningBuildingParameters());
+        Colony colony = Assert.IsType<ColonyBuildResult.Success>(
+            Colony.CreateBuilder
+                .WithPlanet(new Planet("Barren-I", new BarrenPlanetType()))
+                .WithCommandCenter(factory.CreateCommandCenter(0))
+                .Build()).Colony;
+        Calculator calculator = new();
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => calculator.Calculate(colony, 0));
+        Assert.Throws<ArgumentException>(() => calculator.Calculate(colony, -5));
+    }
+
+    [Fact(DisplayName = "Командный центр другого типа планеты")]
+    public void CommandCenterWrongPlanetTypeTest()
+    {
+        // Arrange
+        BarrenFactory barrenFactory = new(new MoonMiningBuildingParameters());
+        LavaFactory lavaFactory = new(new MoonMiningBuildingParameters());
+
+        IColonyBuilder builder = Colony.CreateBuilder
+            .WithPlanet(new Planet("Barren-I", new BarrenPlanetType()))
+            .WithCommandCenter(lavaFactory.CreateCommandCenter(3))
+            .WithBuilding(barrenFactory.CreateExtractor(new MaterialP0("Base Metals"), 1));
+
+        // Act
+        ColonyBuildResult result = builder.Build();
+
+        // Assert
+        Assert.IsType<ColonyBuildResult.Failure>(result);
+    }
+
     private IColonyBuilder CreateMechanicalPartsColonyBuilder(int commandCenterLevel)
     {
         return CreateMechanicalPartsColonyBuilder(commandCenterLevel, new BarrenFactory(new MoonMiningBuildingParameters()));
