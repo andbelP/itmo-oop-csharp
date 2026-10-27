@@ -31,11 +31,7 @@ public partial record Colony
             return new ColonyCopyResult.Failure("Planet types are different");
         }
 
-        List<Building> buildingsCopy = new();
-        foreach (Building building in Buildings)
-        {
-            buildingsCopy.Add(building.Copy());
-        }
+        var buildingsCopy = Buildings.Select(m => m.Copy()).ToList();
 
         return new ColonyCopyResult.Success(new Colony(targetPlanet,  CommandCenter.Copy(), buildingsCopy));
     }

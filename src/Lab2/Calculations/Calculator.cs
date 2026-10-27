@@ -1,5 +1,4 @@
 using Itmo.ObjectOrientedProgramming.Lab2.Calculations.Storages;
-using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.AdvancedFactories;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.BaseFactories;
 using Itmo.ObjectOrientedProgramming.Lab2.Models.Buildings.Extractors;
@@ -20,24 +19,9 @@ public class Calculator
         }
 
         MaterialStorage storage = new();
-        List<Extractor> extractors = new();
-        List<BaseFactory> baseFactories = new();
-        List<AdvancedFactory> advancedFactories = new();
-        foreach (Building building in colony.Buildings)
-        {
-            switch (building)
-            {
-                case Extractor ex:
-                    extractors.Add(ex);
-                    break;
-                case BaseFactory bf:
-                    baseFactories.Add(bf);
-                    break;
-                case AdvancedFactory adv:
-                    advancedFactories.Add(adv);
-                    break;
-            }
-        }
+        var extractors = colony.Buildings.OfType<Extractor>().ToList();
+        var baseFactories = colony.Buildings.OfType<BaseFactory>().ToList();
+        var advancedFactories = colony.Buildings.OfType<AdvancedFactory>().ToList();
 
         for (int i = 0; i < hours; i++)
         {
@@ -48,14 +32,7 @@ public class Calculator
 
             foreach (BaseFactory baseFactory in baseFactories)
             {
-                bool canProcess = true;
-                foreach (MaterialP0Stack matetialStack in baseFactory.Recipe.From)
-                {
-                    if (storage.GetMaterialQuantity(matetialStack.Material) < matetialStack.Quantity)
-                    {
-                        canProcess = false;
-                    }
-                }
+                bool canProcess = baseFactory.Recipe.From.All(ingredient => storage.GetMaterialQuantity(ingredient.Material) >= ingredient.Quantity);
 
                 if (canProcess)
                 {
@@ -69,15 +46,7 @@ public class Calculator
 
             foreach (AdvancedFactory advancedFactory in advancedFactories)
             {
-                bool canProcess = true;
-                foreach (MaterialP1Stack materialStack in advancedFactory.Recipe.From)
-                {
-                    if (storage.GetMaterialQuantity(materialStack.Material) < materialStack.Quantity)
-                    {
-                        canProcess = false;
-                    }
-                }
-
+                bool canProcess = advancedFactory.Recipe.From.All(ingredient => storage.GetMaterialQuantity(ingredient.Material) >= ingredient.Quantity);
                 if (canProcess)
                 {
                     storage.AppendMaterial(advancedFactory.Recipe.To.Material, advancedFactory.Recipe.To.Quantity);
