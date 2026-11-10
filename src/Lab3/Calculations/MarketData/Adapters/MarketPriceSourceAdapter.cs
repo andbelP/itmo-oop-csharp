@@ -4,33 +4,17 @@ namespace Lab3.Calculations.MarketData.Adapters;
 
 public sealed class MarketPriceSourceAdapter : IMarketPriceSource
 {
-    private readonly MarketApiClient _client;
-    private readonly int _retryDelayMilliseconds;
+    private readonly GalacticApiSource _api;
 
-    public MarketPriceSourceAdapter(MarketApiClient client, int retryDelayMilliseconds)
+    public MarketPriceSourceAdapter(GalacticApiSource api)
     {
-        ArgumentNullException.ThrowIfNull(client);
-        ArgumentOutOfRangeException.ThrowIfNegative(retryDelayMilliseconds);
-
-        _client = client;
-        _retryDelayMilliseconds = retryDelayMilliseconds;
+        ArgumentNullException.ThrowIfNull(api);
+        _api = api;
     }
 
     public decimal? FindPrice(int itemId)
     {
-        MarketPriceResult result;
-        while (true)
-        {
-            try
-            {
-                result = _client.GetMarketPrice(itemId);
-                break;
-            }
-            catch (GalacticServiceUnavailableException)
-            {
-                Thread.Sleep(_retryDelayMilliseconds);
-            }
-        }
+        MarketPriceResult result = _api.GetMarketPrice(itemId);
 
         if (result is MarketPriceResult.Success success)
         {

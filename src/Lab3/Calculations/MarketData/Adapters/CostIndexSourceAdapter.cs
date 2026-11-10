@@ -5,16 +5,12 @@ namespace Lab3.Calculations.MarketData.Adapters;
 
 public sealed class CostIndexSourceAdapter : ICostIndexSource
 {
-    private readonly IndustryApiClient _client;
-    private readonly int _retryDelayMilliseconds;
+    private readonly GalacticApiSource _api;
 
-    public CostIndexSourceAdapter(IndustryApiClient client, int retryDelayMilliseconds)
+    public CostIndexSourceAdapter(GalacticApiSource api)
     {
-        ArgumentNullException.ThrowIfNull(client);
-        ArgumentOutOfRangeException.ThrowIfNegative(retryDelayMilliseconds);
-
-        _client = client;
-        _retryDelayMilliseconds = retryDelayMilliseconds;
+        ArgumentNullException.ThrowIfNull(api);
+        _api = api;
     }
 
     public decimal? FindCostIndex(int solarSystemId, ActivityKind activityKind)
@@ -33,19 +29,7 @@ public sealed class CostIndexSourceAdapter : ICostIndexSource
             throw new ArgumentOutOfRangeException(nameof(activityKind));
         }
 
-        SystemCostIndicesResult result;
-        while (true)
-        {
-            try
-            {
-                result = _client.GetSystemCostIndices(solarSystemId);
-                break;
-            }
-            catch (GalacticServiceUnavailableException)
-            {
-                Thread.Sleep(_retryDelayMilliseconds);
-            }
-        }
+        SystemCostIndicesResult result = _api.GetSystemCostIndices(solarSystemId);
 
         if (result is not SystemCostIndicesResult.Success success)
         {
