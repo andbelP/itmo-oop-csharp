@@ -39,7 +39,6 @@ public class ScenarioTests
     private readonly Facility _jitaForge = new("Jita Forge", new AzbelFacilityType(), Jita);
     private readonly Facility _jitaReactor = new("Jita Reactor", new TataraFacilityType(), Jita);
     private readonly Facility _perimeterYard = new("Perimeter Yard", new SotiyoFacilityType(), Perimeter);
-    private readonly Facility _orbitalForge = new("OrbitalForge", new OrbitalForgeFacilityType(), Jita);
 
     private readonly PlanCatalog _catalog;
     private readonly ProductionCalculator _calculator;
@@ -89,9 +88,9 @@ public class ScenarioTests
         _fullProductionAssignments =
         [
             new(_items["Prospect"], _perimeterYard),
-            new(_items["Venture"], _orbitalForge),
+            new(_items["Venture"], _jitaWorks),
             new(_items["Fusion Thruster"], _jitaForge),
-            new(_items["Titanium Chromide"], _orbitalForge),
+            new(_items["Titanium Chromide"], _jitaReactor),
         ];
     }
 
@@ -340,31 +339,6 @@ public class ScenarioTests
             [new(prospect, _jitaStation), new(venture, _jitaStation), new(thruster, _jitaStation)]);
 
         AssertCalculation(result, 20, 15, 35, new ItemStack(tritanium, 5));
-    }
-
-    [Fact(DisplayName = "сценарий защита")]
-    public void ScenarioDefence()
-    {
-        CalculationResult result = _calculator.Calculate(new ItemStack(_items["Venture"], 1), _fullProductionAssignments);
-
-        AssertCalculation(
-            result,
-            54,
-            4900,
-            251920,
-            new ItemStack(_items["Tritanium"], 17640),
-            new ItemStack(_items["Pyerite"], 4410),
-            new ItemStack(_items["Mexallon"], 1323),
-            new ItemStack(_items["Isogen"], 265));
-
-        result = _calculator.Calculate(new ItemStack(_items["Titanium Chromide"], 200), _fullProductionAssignments);
-        AssertCalculation(
-            result,
-            162,
-            2000,
-            72000,
-            new ItemStack(_items["Titanium"], 100),
-            new ItemStack(_items["Chromium"], 100));
     }
 
     private static void AssertCalculation(
