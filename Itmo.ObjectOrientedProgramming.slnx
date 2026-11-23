@@ -6,6 +6,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Lab2/Lab2.csproj" />
+    <Project Path="src/Lab4/Lab4.csproj" />
       <Project Path="src\Lab1\Lab1.csproj" />
       <Project Path="src\Lab3\Lab3.csproj" />
   </Folder>
