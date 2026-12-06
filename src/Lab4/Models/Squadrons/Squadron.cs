@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Models.FleetVisitors;
 using Itmo.ObjectOrientedProgramming.Lab4.Models.Pilots;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Models.Squadrons;
@@ -34,5 +35,12 @@ public sealed record Squadron
         Name = name;
         Pilots = pilotList.AsReadOnly();
         Leader = leader;
+    }
+
+    public void Accept(IFleetVisitor visitor)
+    {
+        ArgumentNullException.ThrowIfNull(visitor);
+
+        visitor.Visit(this);
     }
 }

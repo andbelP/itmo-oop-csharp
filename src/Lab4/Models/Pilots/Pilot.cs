@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Models.FleetVisitors;
 using Itmo.ObjectOrientedProgramming.Lab4.Models.Ships;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Models.Pilots;
@@ -18,5 +19,12 @@ public sealed record Pilot
         Callsign = callsign;
         Ship = ship;
         AcceptsFleetJump = acceptsFleetJump;
+    }
+
+    public void Accept(IFleetVisitor visitor)
+    {
+        ArgumentNullException.ThrowIfNull(visitor);
+
+        visitor.Visit(this);
     }
 }

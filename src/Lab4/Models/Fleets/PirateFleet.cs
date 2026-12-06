@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Models.FleetVisitors;
 using Itmo.ObjectOrientedProgramming.Lab4.Models.Pilots;
 using Itmo.ObjectOrientedProgramming.Lab4.Models.Squadrons;
 
@@ -43,5 +44,12 @@ public sealed record PirateFleet
 
         Squadrons = squadronList.AsReadOnly();
         Commander = commander;
+    }
+
+    public void Accept(IFleetVisitor visitor)
+    {
+        ArgumentNullException.ThrowIfNull(visitor);
+
+        visitor.Visit(this);
     }
 }
