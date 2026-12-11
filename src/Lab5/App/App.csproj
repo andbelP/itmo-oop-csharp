@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../Infrastructure.InMemory/Infrastructure.InMemory.csproj" />
+        <ProjectReference Include="../Presentation.Console/Presentation.Console.csproj" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+        <PackageReference Include="Mediator.SourceGenerator" PrivateAssets="all" />
+    </ItemGroup>
+</Project>

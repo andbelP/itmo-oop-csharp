@@ -1,0 +1,11 @@
+<Project>
+    <Import Project="../../Directory.Packages.props" />
+
+    <ItemGroup>
+        <PackageVersion Include="Mediator.Abstractions" Version="3.0.2" />
+        <PackageVersion Include="Mediator.SourceGenerator" Version="3.0.2" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+        <PackageVersion Include="Spectre.Console" Version="0.57.2" />
+    </ItemGroup>
+</Project>
