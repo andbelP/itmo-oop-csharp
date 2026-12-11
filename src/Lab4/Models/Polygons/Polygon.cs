@@ -420,13 +420,13 @@ public sealed class Polygon
 
     private bool ApplyDamage(ShipInOperation victim, long damage)
     {
-        // A victim's health fits in an int even if the fleet's combined damage does not.
         if (!victim.TryTakeDamage((int)Math.Min(int.MaxValue, damage)))
         {
             return false;
         }
 
         int remainingHealth = victim.RemainingHealth.GetValueOrDefault();
+
         Publish(new TickEvent.DamageReceived(CurrentTick, victim.Name, remainingHealth, damage));
         if (!victim.IsInOperation)
         {
