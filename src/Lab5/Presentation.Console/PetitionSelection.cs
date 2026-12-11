@@ -1,15 +1,15 @@
+using Core.Scenarios;
 using Mediator;
 using Spectre.Console;
 using GetPendingPetitionsQuery = Core.Scenarios.GetPendingPetitionsQuery;
-using Petition = Core.Domain.Petition;
 
 namespace Presentation.Console;
 
 public sealed class PetitionSelection(ISender sender, IAnsiConsole console)
 {
-    public async Task<IReadOnlyList<Petition>> ShowAsync()
+    public async Task<IReadOnlyList<PendingPetition>> ShowAsync()
     {
-        IReadOnlyList<Petition> petitions = await sender.Send(new GetPendingPetitionsQuery());
+        IReadOnlyList<PendingPetition> petitions = await sender.Send(new GetPendingPetitionsQuery());
         if (petitions.Count == 0)
         {
             console.WriteLine("Ожидающих петиций нет");
@@ -21,7 +21,7 @@ public sealed class PetitionSelection(ISender sender, IAnsiConsole console)
         {
             table.AddRow(
                 new Text((i + 1).ToString()),
-                new Text(petitions[i].Author.CallSign),
+                new Text(petitions[i].AuthorCallSign),
                 new Text(petitions[i].Topic));
         }
 
@@ -31,7 +31,7 @@ public sealed class PetitionSelection(ISender sender, IAnsiConsole console)
 
     public async Task<Guid?> SelectAsync()
     {
-        IReadOnlyList<Petition> petitions = await ShowAsync();
+        IReadOnlyList<PendingPetition> petitions = await ShowAsync();
         if (petitions.Count == 0)
             return null;
 

@@ -88,11 +88,11 @@ public class ScenarioTests
         await OpenPetitionAsync(ivanSession, "Закрыть доступ на швартовку для Blood Rider Pirates");
 
         CurrentPilotManager mariaSession = await LoginAsync("maria", "4321");
-        IReadOnlyList<Petition> pending = await new GetPendingPetitionsQueryHandler(_petitions)
+        IReadOnlyList<PendingPetition> pending = await new GetPendingPetitionsQueryHandler(_petitions)
             .Handle(new GetPendingPetitionsQuery(), CancellationToken.None);
 
         Assert.Equal(2, pending.Count);
-        Assert.All(pending, petition => Assert.Equal(_ivan, petition.Author));
+        Assert.All(pending, petition => Assert.Equal(_ivan.CallSign, petition.AuthorCallSign));
 
         ReviewPetitionResult acceptResult = await new AcceptPetitionCommandHandler(_petitions, mariaSession)
             .Handle(new AcceptPetitionCommand(pending[0].Id), CancellationToken.None);
@@ -225,6 +225,55 @@ public class ScenarioTests
         Petition stored = Assert.IsType<Petition>(_petitions.FindById(petition.Id));
         Assert.Equal(PetitionStatus.Rejected, stored.Status);
         Assert.Equal(_maria, stored.Reviewer);
+    }
+
+    [Fact(DisplayName = "Собственный приказ review нельзя")]
+    public async Task CannotReviewOwnPetition()
+    {
+        CurrentPilotManager ivanSession = await LoginAsync("ivan", "1234");
+        Petition petition = await OpenPetitionAsync(ivanSession, "ПЕтиция");
+        ReviewPetitionResult accepted = await new AcceptPetitionCommandHandler(_petitions, ivanSession).Handle(new AcceptPetitionCommand(petition.Id), CancellationToken.None);
+        ReviewPetitionResult reject =
+            await new RejectPetitionCommandHandler(_petitions, ivanSession).Handle(
+                new RejectPetitionCommand(petition.Id),
+                CancellationToken.None);
+
+        Assert.IsType<ReviewPetitionResult.OwnPetition>(accepted);
+        Assert.IsType<ReviewPetitionResult.OwnPetition>(reject);
+
+        Petition stored = Assert.IsType<Petition>(_petitions.FindById(petition.Id));
+        Assert.Equal(PetitionStatus.Pending, stored.Status);
+        Assert.Null(stored.Reviewer);
+    }
+
+    [Fact(DisplayName = "тестовый сценарий д14")]
+    public async Task GetPendingPetitionsWithoutSession()
+    {
+        var first = new Petition(Guid.NewGuid(), _ivan, "Первая");
+        var second = new Petition(Guid.NewGuid(), _maria, "Вторая");
+        var accepted = new Petition(Guid.NewGuid(), _ivan, "Принятая");
+        var rejected = new Petition(Guid.NewGuid(), _ivan, "Отклонённая");
+
+        _petitions.Add(first);
+        _petitions.Add(second);
+        _petitions.Add(accepted.TryReview(_maria, accept: true)!);
+        _petitions.Add(rejected.TryReview(_maria, accept: false)!);
+
+        IReadOnlyList<PendingPetition> result = await new GetPendingPetitionsQueryHandler(_petitions)
+            .Handle(new GetPendingPetitionsQuery(), CancellationToken.None);
+
+        Assert.Equal(2, result.Count);
+        Assert.Contains(new PendingPetition(first.Id, _ivan.CallSign, first.Topic), result);
+        Assert.Contains(new PendingPetition(second.Id, _maria.CallSign, second.Topic), result);
+    }
+
+    [Fact(DisplayName = "Пустое хранилище")]
+    public async Task GetPendingPetitionsFromEmptyStorage()
+    {
+        IReadOnlyList<PendingPetition> result = await new GetPendingPetitionsQueryHandler(_petitions)
+            .Handle(new GetPendingPetitionsQuery(), CancellationToken.None);
+
+        Assert.Empty(result);
     }
 
     private async Task<CurrentPilotManager> LoginAsync(string login, string password)

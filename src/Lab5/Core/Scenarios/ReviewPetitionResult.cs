@@ -11,4 +11,6 @@ public abstract record ReviewPetitionResult
     public sealed record NotFound : ReviewPetitionResult;
 
     public sealed record AlreadyReviewed : ReviewPetitionResult;
+
+    public sealed record OwnPetition : ReviewPetitionResult;
 }

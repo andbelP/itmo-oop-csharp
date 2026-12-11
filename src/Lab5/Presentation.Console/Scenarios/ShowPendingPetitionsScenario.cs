@@ -4,7 +4,7 @@ public sealed class ShowPendingPetitionsScenario(PetitionSelection petitions) : 
 {
     public string Name => "Показать ожидающие петиции";
 
-    public bool IsAvailable(bool sessionOpened) => sessionOpened;
+    public bool IsAvailable(bool sessionOpened) => true;
 
     public async Task<ScenarioResult> RunAsync()
     {

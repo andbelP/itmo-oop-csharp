@@ -18,6 +18,11 @@ internal static class ReviewPetition
         if (petition is null)
             return new ReviewPetitionResult.NotFound();
 
+        if (petition.Author.Id == reviewer.Id)
+        {
+            return new ReviewPetitionResult.OwnPetition();
+        }
+
         Petition? reviewed = petition.TryReview(reviewer, accept);
         if (reviewed is null)
             return new ReviewPetitionResult.AlreadyReviewed();

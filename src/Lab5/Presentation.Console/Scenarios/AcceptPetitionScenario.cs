@@ -27,6 +27,7 @@ public sealed class AcceptPetitionScenario(
             ReviewPetitionResult.SessionNotOpened => "Сессия не открыта",
             ReviewPetitionResult.NotFound => "Петиция не найдена",
             ReviewPetitionResult.AlreadyReviewed => "Петиция уже рассмотрена",
+            ReviewPetitionResult.OwnPetition => "Нельзя одобрить собственную петицию",
             _ => throw new InvalidOperationException("Неизвестный результат рассмотрения петиции"),
         });
 

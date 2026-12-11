@@ -1,16 +1,18 @@
 using Core.Repositories;
 using Mediator;
-using Petition = Core.Domain.Petition;
 
 namespace Core.Scenarios;
 
 public sealed class GetPendingPetitionsQueryHandler(IPetitionRepository petitions)
-    : IQueryHandler<GetPendingPetitionsQuery, IReadOnlyList<Petition>>
+    : IQueryHandler<GetPendingPetitionsQuery, IReadOnlyList<PendingPetition>>
 {
-    public ValueTask<IReadOnlyList<Petition>> Handle(
+    public ValueTask<IReadOnlyList<PendingPetition>> Handle(
         GetPendingPetitionsQuery query,
         CancellationToken cancellationToken)
     {
-        return ValueTask.FromResult(petitions.GetPending());
+        IReadOnlyList<PendingPetition> pending = petitions.GetPending()
+            .Select(petition => new PendingPetition(petition.Id, petition.Author.CallSign, petition.Topic))
+            .ToArray();
+        return ValueTask.FromResult(pending);
     }
 }
