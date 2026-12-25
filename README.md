@@ -4,7 +4,7 @@ Lab projects from the **Object-Oriented Programming** course at ITMO University 
 
 Public copy of the course repository. **Stack:** C# / .NET 10, xUnit, `Microsoft.Extensions.DependencyInjection`.
 
-Each lab is a domain simulation built around a specific set of OOP techniques and design patterns. Labs 1–4 are on `master`; **Lab 5 lives in the `task5` branch**.
+Each lab is a domain simulation built around a specific set of OOP techniques and design patterns. All five labs are merged into `master`.
 
 ## Labs
 
@@ -42,7 +42,7 @@ Fleet command and control: pirate and victim fleets, order chains, statistics, h
 - **Mediator** — `Headquarters` routes messages between fleets (`IFleetMessageReceiver`)
 - **Strategy** — pirate target selection: `HighestPriceFirstStrategy` / `LowestTonnageFirstStrategy`
 
-### Lab 5 — Petitions (`src/Lab5`, branch `task5`)
+### Lab 5 — Petitions (`src/Lab5`)
 Console application for submitting and reviewing pilots' petitions (login, open, accept / reject, summary).
 
 *Hexagonal architecture (Ports & Adapters):*
@@ -59,8 +59,8 @@ Each lab has an xUnit test project in `tests/` — 91 tests in total (Lab 1: 23,
 
 ```
 src/        Lab1–Lab4 single-project labs (Models / Calculations)
-            Lab5 (branch task5): App, Core, Infrastructure.InMemory, Presentation.Console
+            Lab5: App, Core, Infrastructure.InMemory, Presentation.Console
 tests/      xUnit test projects for each lab
 ```
 
-Branches `task3`, `task4`, `task5` reflect the lab-by-lab workflow: labs 1–3 were merged into `master` via pull requests, Lab 4 was fast-forwarded, Lab 5 remains on `task5`.
+All labs live on `master`: labs 1–3 were merged via pull requests, Lab 4 via fast-forward, Lab 5 via a merge commit. The per-lab development branches were removed after merging.
